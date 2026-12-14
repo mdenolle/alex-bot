@@ -315,8 +315,9 @@ if(!/^\s*[+-]?\d*\.?\d+(?:\s*[+*/-]\s*[+-]?\d*\.?\d+)+\s*$/.test(s))return
 let parts=s.replace(/\s/g,'').match(/[+-]?\d*\.?\d+|[*/]/g),sum=0,n=Number(parts.shift())
 while(parts.length){let op=parts.shift();if(op=='*')n*=Number(parts.shift());else if(op=='/')n/=Number(parts.shift());else{sum+=n;n=Number(op)}}
 return Number.isFinite(sum+n)?String(+(sum+n).toPrecision(12)):'Undefined result'}
-function suggestCommand(text){
- if(location.protocol==='file:'||text.length>360)return
+const interpreter=location.protocol==='file:'?Promise.resolve(false):fetch('/status').then(r=>r.ok?r.json():{}).then(j=>j.interpreter===true).catch(()=>false)
+async function suggestCommand(text){
+ if(text.length>360||!await interpreter)return
  const row=document.createElement('div');row.className='row actions'
  const button=document.createElement('button');button.textContent='Try another interpretation'
  row.append(button);chat.append(row);chat.scrollTop=chat.scrollHeight
@@ -376,8 +377,8 @@ if(!animal&&!lang()&&missed.size&&!custom.design){
 if(!animal&&!design&&!motion&&missed.size)return say('I couldn’t apply “'+[...missed].join(', ')+'”. Type help for available commands.')
 chat.querySelectorAll('.actions,.suggest').forEach(e=>e.remove())
 if(/^(no|keep editing|edit|no thanks)[.!]?$/.test(s)){stage='edit';say(changeHint());input.focus();return}
-if(!custom.design&&/^(yes|confirm design|send request|yes please)[.!]?$/.test(s)&&stage!='edit'){
-if(stage=='confirm'){stage='send';say(tr('Ready to review where this design can be saved or sent?','¿Quieres ver las opciones para guardar o enviar?','Voir les options de sauvegarde ou d’envoi ?','Ver opções para salvar ou enviar?'),false,{'Review options':()=>submit('Send request'),'Keep editing':()=>submit('Keep editing')});return}
+if(!custom.design&&/^(yes|confirm design|save options|send request|yes please)[.!]?$/.test(s)&&stage!='edit'){
+if(stage=='confirm'){stage='send';say(tr('Ready to save your design?','¿Quieres guardar tu diseño?','Enregistrer votre modèle ?','Salvar seu modelo?'),false,{'Save options':()=>submit('Save options'),'Keep editing':()=>submit('Keep editing')});return}
 return order()}
 const old={...state},before=state.kind?signature():''
 const selection=animal?{kind:target.kind}:shape&&!bodyRequest?{kind:'sphere'}:subject(design,forms,state.kind,missed)
@@ -485,28 +486,16 @@ for(let key of '7 8 9 ÷ 4 5 6 × 1 2 3 − 0 . C + ⌫ ='.split(' ')){
 let b=document.createElement('button');b.textContent=key;if(key=='=')b.className='primary';b.onclick=()=>{if(key=='=')return run();field.value=key=='C'?'':key=='⌫'?field.value.slice(0,-1):field.value+key};$('#keys').append(b)}
 field.onkeydown=e=>{if(e.key=='Enter')run()};field.focus()}
 function order(){
-open('Design request','<p>Checking company connection…</p>')
-let request={state:{...state},notes:[...notes],scaleMillimeters:25}
-;(location.protocol==='file:'?Promise.reject():fetch('/status')).then(r=>r.json()).catch(()=>({})).then(({enabled,connected})=>{
-if(!modal.open||$('h2').textContent!='Design request')return
-content.innerHTML=enabled?'<p>Send your design notes and contact details for review. Printing and shipping require company approval.</p><input type=email required placeholder="Email"><input placeholder="Delivery city and country"><button class=primary>Send to company</button>':'<p>No company endpoint is connected. Nothing has been sent. Save your request and STL for review before printing.</p><div class=row><button class=primary>Save request</button><button>Save STL</button></div>'
-if(enabled&&!connected)content.innerHTML='<p>Save the STL, preview and design notes in this server’s inbox. No company or printer is connected.</p><button class=primary>Save to inbox</button>'
-if(!enabled){content.querySelector('button').onclick=()=>save(JSON.stringify(request,null,2),'design.json');content.querySelector('button:last-child').onclick=stl;return}
-let b=content.querySelector('button');b.onclick=async()=>{
-let [email,city]=content.querySelectorAll('input');if(email&&!email.reportValidity())return;b.disabled=true
-try{
-let bytes=new Uint8Array(meshFile().buffer),binary=''
-for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384))
-let r=await fetch('/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,stl:btoa(binary),email:email?.value||'',city:city?.value||'',approved:true,preview:canvas.toDataURL('image/jpeg',.8)})});if(!r.ok)throw Error()
-const receipt=await r.json()
-if(!receipt.id)throw Error()
-content.textContent='Saved in the server inbox • '+receipt.id+'. '+(receipt.forwarded?'Company endpoint accepted the request.':connected?'Company delivery was not confirmed.':'No external delivery.')+' No print or shipment started.'}catch{content.querySelector('p').textContent='Could not verify the save. Check the inbox before retrying.';b.disabled=false}}
-})}
+open(tr('Save your design','Guarda tu diseño','Enregistrer votre modèle','Salvar seu modelo'),'<p>'+tr('Download the 3D file (STL) to print or share, and the design notes to keep a record.','Descarga el archivo 3D (STL) para imprimir o compartir, y las notas del diseño.','Téléchargez le fichier 3D (STL) à imprimer ou partager, et les notes du modèle.','Baixe o arquivo 3D (STL) para imprimir ou compartilhar, e as notas do modelo.')+'</p><div class=row><button class=primary>'+tr('Save STL','Guardar STL','Enregistrer STL','Salvar STL')+'</button><button>'+tr('Save notes','Guardar notas','Enregistrer les notes','Salvar notas')+'</button></div>')
+const [file,info]=content.querySelectorAll('button')
+file.onclick=stl
+info.onclick=()=>save(JSON.stringify({state:{...state},notes:[...notes],scaleMillimeters:25},null,2),'design.json')
+}
 function changeHint(){return tr('Describe a change…','Describe un cambio…','Décrivez une modification…','Descreva uma mudança…')}
 function actionName(n){
  if(n==='Confirm design')return tr(n,'Confirmar diseño','Confirmer','Confirmar modelo')
  if(n==='Keep editing')return tr(n,'Seguir editando','Modifier','Continuar editando')
- if(n==='Review options')return tr(n,'Ver opciones','Voir les options','Ver opções')
+ if(n==='Save options')return tr(n,'Opciones de guardado','Enregistrer','Opções de salvar')
  return lang()?localWord(n.toLowerCase()):n
 }
 function localize(){

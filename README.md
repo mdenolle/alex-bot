@@ -1,11 +1,19 @@
 # Botworks
-Install Node.js 22 or newer. Run npm start in the extracted folder and visit http://localhost:3000 on the company computer. The bundled app is included. After editing app.js run npm ci and npm run build.
-Approved submissions go to inbox/ on this computer. Each folder contains a preview, request and binary STL in millimeters. Set COMPANY_WEBHOOK to optionally forward the same data as JSON with base64 STL. Local files remain if forwarding fails.
-Use on a trusted network only. Before public use add authentication, rate limits, HTTPS and a retention policy for contact details. The standalone HTML only downloads files.
-Inspect and repair meshes in a slicer before printing. These are decorative concept models with overlapping parts. No electronics, automatic printing or shipping are included.
+
+Alex's robot studio. Describe a robot, animal or shape in plain words, watch it appear in 3D, make it walk or dance, and download it as an STL file for 3D printing.
+
+**Use it:** https://mdenolle.github.io/alex-bot/ (works on a computer, iPad or phone; on a phone or iPad use "Add to Home Screen" to keep it like an app). Designs are saved in the browser on that device.
+
+Botworks.html is the same app in one file. It also works offline when opened from disk.
+
+## Build
+
+Install Node.js 22 or newer, then run npm ci --ignore-scripts and npm run build (drop --ignore-scripts only if you want the local AI interpreter). The build writes public/app.js (the site GitHub Pages serves) and Botworks.html. Pushing to main deploys the site.
+
+Downloaded STL files are in millimeters. They are decorative concept models with overlapping parts, so inspect and repair them in a slicer before printing.
 
 ## American English
-The browser bundle includes dictionary-en (US Hunspell) and nspell. See dictionary-license.txt for the dictionary license. Spelling and direct commands work offline in Botworks.html. For the optional server-side “Try another interpretation” button, run npm ci, then download the Qwen2.5 1.5B Instruct Q4_K_M model (Apache 2.0, about 1.1 GB) into models/qwen.gguf. The model is installed in this preview and excluded from the source archive.
+The browser bundle includes dictionary-en (US Hunspell) and nspell. See dictionary-license.txt for the dictionary license. Spelling and direct commands work offline in Botworks.html. The optional “Try another interpretation” button needs the local server: run npm start and open http://localhost:3000. The button only appears when the server finds the model. To install it, download the Qwen2.5 1.5B Instruct Q4_K_M model (Apache 2.0, about 1.1 GB) into models/qwen.gguf.
 
     mkdir -p models
     curl -fL https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf -o models/qwen.gguf

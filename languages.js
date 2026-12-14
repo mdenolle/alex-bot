@@ -130,7 +130,7 @@ export function shortcut(text){
  const key='botworks.phrases.'+picker.value
  const rule=text.match(/^(.{1,48}?)\s+(?:means|significa|veut dire)\s+(.{1,500})$/i)
  const name=fold((rule?.[1]||text).trim())
- const reserved=/^(yes|no|si|sim|oui|non|nao|confirm design|send request|keep editing|help|stop|download|save|export)$/
+ const reserved=/^(yes|no|si|sim|oui|non|nao|confirm design|save options|send request|keep editing|help|stop|download|save|export)$/
  if(reserved.test(name))return {}
  try{
   const rules=new Map(JSON.parse(localStorage.getItem(key)||'[]'))

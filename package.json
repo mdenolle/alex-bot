@@ -10,7 +10,7 @@
     "three": "^0.187.0"
   },
   "scripts": {
-    "build": "esbuild app.js --bundle --minify --loader:.aff=text --loader:.dic=text --outfile=public/app.js",
+    "build": "esbuild app.js --bundle --minify --loader:.aff=text --loader:.dic=text --outfile=public/app.js && node standalone.mjs",
     "start": "node server.mjs",
     "test": "esbuild verify-animals.mjs --bundle --platform=node --outfile=scratch/animal-test.cjs && node scratch/animal-test.cjs && esbuild verify-shapes.mjs --bundle --platform=node --outfile=scratch/shape-test.cjs && node scratch/shape-test.cjs"
   }
