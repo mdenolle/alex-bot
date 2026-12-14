@@ -17,3 +17,10 @@ for(const name of names){
  groups.add(dict[name])
 }
 console.log(names.length,groups.size)
+// Color + built-in kind is a colored robot, not a WordNet species (blue cat = catfish, red spider = mite)
+const palette={blue:1,black:1,red:1,silver:1}
+for(const text of ['make a blue cat','a black cat with wings','red spider','two blue cats'])
+ if(findAnimal(text,palette))throw Error('color read as species: '+text)
+for(const [text,want] of [['a blue whale','blue whale'],['make a red fox','red fox'],['silver elephant','elephant']])
+ if(findAnimal(text,palette)?.name!==want)throw Error('species lost: '+text)
+console.log('color + kind phrases verified')

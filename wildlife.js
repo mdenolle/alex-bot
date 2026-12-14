@@ -21,6 +21,8 @@ export function findAnimal(text,palette,exact){
    if(!/^[a-z -]+$/.test(raw))continue
    const clean=raw.replace(/-/g,' '),name=Object.hasOwn(animals,clean)?clean:pluralize.singular(clean)
    if(!Object.hasOwn(animals,name)||original.test(name))continue
+   // "blue cat" means a blue robot cat, not the catfish; the picker passes exact to get the species
+   if(!exact&&/ /.test(name)&&Object.hasOwn(palette,name.slice(0,name.indexOf(' ')))&&original.test(name.slice(name.indexOf(' ')+1)))continue
    if(!exact&&((Object.hasOwn(palette,name)||/^(fly|royal|grey|entire|drake|racer|charger|chat)$/.test(name))&&!new RegExp('(?:^| )(?:a|an|the|robot) '+name+'(?:$| with)').test(text)))continue
    if(!exact&&/\b(no|without|not|remove) (a |the )?$/.test(text.slice(0,first.index)))continue
    return {name,rest:text.slice(0,first.index)+' '+text.slice(end)}
