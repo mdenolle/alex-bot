@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "color-name": "^2.1.1",
+    "dictionary-en": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.90.0",
+    "node-llama-cpp": "^3.22.4",
+    "nspell": "^2.1.5",
+    "pluralize": "^8.0.0",
+    "three": "^0.187.0"
+  },
+  "scripts": {
+    "build": "esbuild app.js --bundle --minify --loader:.aff=text --loader:.dic=text --outfile=public/app.js",
+    "start": "node server.mjs",
+    "test": "esbuild verify-animals.mjs --bundle --platform=node --outfile=scratch/animal-test.cjs && node scratch/animal-test.cjs && esbuild verify-shapes.mjs --bundle --platform=node --outfile=scratch/shape-test.cjs && node scratch/shape-test.cjs"
+  }
+}

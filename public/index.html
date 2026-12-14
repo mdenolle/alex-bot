@@ -1,0 +1,72 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Botworks • Robot studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1119;color:#f3f6ff;font:15px Arial,sans-serif;--mint:#64f2cb;--line:#2a303e}header,section,footer,.row,button,.avatar{display:flex;align-items:center;gap:10px}header{height:76px;padding:0 3%;border-bottom:1px solid var(--line);background:#10141e}strong{font-size:23px;letter-spacing:-1px}small,.muted{color:#99a6bc}header small{border-left:1px solid #374050;padding:4px 18px;margin-left:10px;font-size:14px}button,input{color:inherit;font:inherit}button{background:#1a202d;border:1px solid #343c4e;border-radius:11px;padding:12px 16px;cursor:pointer;justify-content:center;font-size:14px;font-weight:500}button:hover{border-color:var(--mint);color:var(--mint)}svg{width:18px;height:18px}.avatar,.primary{background:var(--mint);color:#092323;border:none;font-weight:bold}.primary:hover{background:#96ffdf;color:#092323}.avatar{width:38px;height:38px;border-radius:12px;justify-content:center}.avatar svg{width:26px;height:26px}.push{margin-left:auto}main{display:grid;grid-template-columns:38% 62%;height:calc(100dvh - 76px)}aside{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;background:#121621}section{padding:22px 6%;border-bottom:1px solid var(--line);font-weight:bold;font-size:16px}section svg,.mint{color:var(--mint)}.dot{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 10px #64f2cb90;margin-right:6px}#chat{overflow:auto;padding:32px 6%;flex:1}.label{font-weight:bold;font-size:14px}.label .avatar{width:32px;height:32px;border-radius:10px}.label svg{width:22px}h1{font-size:clamp(22px,2vw,32px);letter-spacing:-.9px;margin:22px 0 10px}p{line-height:1.6;color:#bcc6d8;margin:8px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.suggest{margin-top:28px;display:grid;gap:10px;justify-items:start}.suggest button{border-radius:22px}.suggest svg{color:var(--mint)}.suggest small{margin-bottom:4px}form{margin:0 5% 24px;background:#1b2130;border:1px solid #374156;border-radius:18px;padding:14px}form:focus-within{border-color:var(--mint)}textarea{background:none;color:white;font:15px/1.5 Arial;width:100%;border:none;outline:none;resize:none}textarea::placeholder{color:#95a0b5}form button{padding:11px}article{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#243950,#151e2f 62%,#101622)}article:before{content:'';position:absolute;inset:0;background:radial-gradient(#829bc138 1px,transparent 1px) 0 0/24px 24px}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}.top,footer,.hint{position:absolute;left:4%;right:4%}.top{top:26px}.top b{font-size:17px}.top button,footer button{padding:10px;background:#141b29}.hint{bottom:38px;justify-content:center;font-size:13px;color:#9cacc3;pointer-events:none}footer{bottom:26px;justify-content:space-between}.panel{background:#101622e8;border:1px solid #364052;border-radius:15px;padding:8px;gap:6px}.panel button{border:0;background:none;padding:8px}#colors{padding:15px 18px;gap:14px}#colors button{width:22px;height:22px;border-radius:50%}#colors .selected{outline:2px solid white;outline-offset:3px}.user{background:#243047;border-radius:14px;padding:12px 16px;margin:18px 0 20px auto;width:fit-content;color:white}.actions{flex-wrap:wrap;margin-bottom:15px}dialog{background:#161d2b;border:1px solid #384155;color:white;border-radius:18px;width:min(420px,95%);padding:24px}dialog::backdrop{background:#070b13bb}input{width:100%;background:#0e1320;border:1px solid #384155;padding:14px;border-radius:10px;margin:8px 0 16px}#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}h2{margin:0;font-size:21px}article.big{position:fixed;inset:0;z-index:5}
+@media(max-width:1100px){.hint{display:none}}@media(max-width:800px){header{height:62px}header small,header button span,.hint,form small{display:none}header button{padding:10px}main{display:flex;flex-direction:column;height:auto}article{order:-1;height:46dvh;min-height:320px}aside{height:60dvh;min-height:450px}section{padding:12px 5%}#chat{padding:16px 5%}.top{top:10px}footer{bottom:10px}#colors{gap:9px;padding:12px}#colors button{width:17px;height:17px}.panel{padding:4px;gap:0}form{margin-bottom:10px;padding:8px}textarea{height:35px}}
+
+.empty article,.empty section{display:none}
+.empty main{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#1b2b40,transparent 73%),radial-gradient(#829bc126 1px,transparent 1px) 0 0/24px 24px;grid-template-columns:1fr;height:calc(100dvh - 76px)}
+.empty aside{width:min(690px,94vw);background:none;border:none;height:auto;min-height:0}
+.empty #chat{text-align:center;max-height:40dvh;padding:0 4% 12px;flex:auto}
+.empty h1{font-size:clamp(27px,4vw,44px);letter-spacing:-1.6px}
+.empty form{box-shadow:0 16px 46px #06091166}
+.empty textarea{height:72px}
+.empty form button:before{content:'Send'}
+#library{display:none}
+.hasDesigns #library{display:flex;position:fixed;top:76px;bottom:0;width:112px;flex-direction:column;align-items:center;background:#0e121b;border-right:1px solid var(--line);padding:20px 8px;gap:16px}
+.hasDesigns main{margin-left:112px}
+#library b{font-size:13px}
+#designs{display:flex;flex-direction:column;gap:10px;overflow:auto;scrollbar-width:thin}
+#designs button{flex:none;flex-direction:column;padding:4px 4px 9px;gap:2px;width:88px;font-size:11px;text-transform:capitalize}
+#designs img{width:74px;height:74px}
+#designs button[aria-pressed=true]{background:#173338;color:var(--mint);border-color:var(--mint)}
+#storage{text-align:center;font-size:11px;line-height:1.4;margin-top:auto}
+@media(max-width:900px){
+.hasDesigns main{margin-left:0}
+.hasDesigns #library{position:static;width:100%;height:72px;flex-direction:row;padding:6px 10px;gap:10px;border-bottom:1px solid var(--line)}
+#designs{flex-direction:row}
+#designs button{flex-direction:row;width:auto;padding:3px 10px 3px 0}
+#designs img{width:46px;height:46px}
+#storage{display:none}
+.hasDesigns.empty main{height:calc(100dvh - 148px)}
+}
+@media(min-width:801px) and (max-width:900px){.hasDesigns main{height:calc(100dvh - 148px)}}
+@media(max-width:800px){.hasDesigns article{height:40dvh;min-height:265px}.hasDesigns aside{height:calc(60dvh - 134px);min-height:320px}.hasDesigns.empty aside{height:auto;min-height:0}}
+
+.designTab{position:relative;flex:none}
+#designs .removeTab{position:absolute;right:2px;top:2px;width:26px;height:26px;padding:0;border:none;border-radius:50%;font-size:20px;background:#111723dd;color:#c5ccdb}
+#designs .removeTab:hover,#deleteTab{background:#ff8993;color:#24080b}
+.deletion{text-transform:capitalize;margin-top:16px;background:#101722;border-radius:12px}
+#deleteTab,#keepTab{flex:1}
+@media(max-width:900px){#designs .designTab button[aria-pressed]{padding-right:39px}#designs .removeTab{width:32px;height:32px;top:11px;right:4px}}
+#language{color:inherit;background:#1a202d;border:1px solid #343c4e;border-radius:11px;padding:11px 7px;font:14px Arial}
+
+@media(max-width:650px){header{gap:5px}header strong{font-size:17px}header .avatar{display:none}header button,#language{padding:9px 5px;font-size:12px}#language{width:85px}#reset{gap:2px}}
+@media(max-width:370px){header strong{display:none}}
+
+#animals{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:46dvh;overflow:auto}
+#animals button{text-transform:capitalize;padding:11px 5px;overflow-wrap:anywhere}
+#browse{color:var(--mint);padding:9px 14px;border-radius:25px}
+.empty form #browse:before{content:none}
+#designs span{overflow-wrap:anywhere;max-width:85px}
+.top b{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#shapes{color:var(--mint);padding:9px 14px;border-radius:25px}
+.empty form #shapes:before{content:none}
+#shapeMode{display:flex;gap:8px;margin:15px 0}
+#shapeMode button{flex:1}
+#shapeList{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:48dvh;overflow:auto}
+#shapeList button{text-transform:capitalize;padding:10px 4px}
+#bodyMode{font-size:14px;color:#bcc6d8}
+#onBody{width:auto;margin:0 6px 12px 0;accent-color:var(--mint)}
+#pad{display:block;width:100%;height:auto;position:static;background:#0d1724 radial-gradient(#47637d 1px,transparent 1px) 0 0/16px 16px;cursor:crosshair;border-radius:12px;touch-action:none}
+#warning{display:block;margin:10px 0;color:#ffcf98}
+@media(max-width:480px){#shapePanel button,#browse,#shapes{padding:9px;font-size:13px}}
+@media(min-width:801px) and (max-width:1060px){#browse,#shapes{padding:7px;font-size:12px}}
+</style>
+<body class=empty><header><div class=avatar><i data-lucide=bot></i></div><strong>Botworks</strong><small>Robot Studio</small><select class=push id=language aria-label="Command language" title="Command language"><option value=en>English (US)</option><option value=es>Español</option><option value=fr>Français</option><option value=pt>Português</option></select><button id=calc aria-label=Calculator><i data-lucide=calculator></i><span>Calculator</span></button><button id=reset><i data-lucide=plus></i>New design</button></header>
+<nav id=library aria-label="My designs"><b>My designs</b><div id=designs></div><small id=storage>Saved in this browser</small></nav><main><aside><section><i data-lucide=messages-square></i>Design assistant</section><div id=chat></div>
+<form><textarea maxlength=1500 rows=2 placeholder="Describe your robot..." aria-label="Describe your robot"></textarea><div class=row><button type=button id=shapes>Shapes</button><button type=button id=browse>Animals</button><button class="primary push" aria-label=Send><i data-lucide=arrow-up></i></button></div></form></aside>
+<article><div class="top row"><i class=mint data-lucide=box></i><b>3D preview</b><button class=push id=download title="Download STL"><i data-lucide=download></i></button><button id=full title="Expand preview"><i data-lucide=maximize></i></button></div>
+<div class="hint row"><i data-lucide=rotate-3d></i>Drag to rotate</div>
+<footer><div class="row panel" id=colors></div><div class="row panel"><button id=minus title="Zoom out"><i data-lucide=minus></i></button><button id=plus title="Zoom in"><i data-lucide=plus></i></button><button id=home title="Reset view"><i data-lucide=rotate-ccw></i></button></div></footer></article></main>
+<dialog><div class=row><h2></h2><button class=push id=close aria-label=Close>✕</button></div><div id=content></div></dialog><script src=app.js></script></html>

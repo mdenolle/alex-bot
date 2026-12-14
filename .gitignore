@@ -1,0 +1,9 @@
+node_modules/
+inbox/
+models/
+
+.env
+.env.*
+*.log
+scratch/
+.DS_Store
